@@ -1241,14 +1241,14 @@ checkMessage(CS104_Connection self, uint8_t* buffer, int msgSize)
         DEBUG_PRINT("Received I frame: N(S) = %i N(R) = %i\n", frameSendSequenceNumber, frameRecvSequenceNumber);
 
         /* check the receive sequence number N(R) - connection will be closed on an unexpected value */
-        if (frameSendSequenceNumber != self->receiveCount)
-        {
-            DEBUG_PRINT("Sequence error: Close connection!");
+        // if (frameSendSequenceNumber != self->receiveCount)
+        // {
+        //     DEBUG_PRINT("Sequence error: Close connection!");
 
-            retVal = false;
+        //     retVal = false;
 
-            goto exit_function;
-        }
+        //     goto exit_function;
+        // }
 
         if (checkSequenceNumber(self, frameRecvSequenceNumber) == false)
         {
@@ -1729,6 +1729,19 @@ CS104_Connection_connectAsync(CS104_Connection self)
 
     if (self->connectionHandlingThread)
         Thread_start(self->connectionHandlingThread);
+    else
+    {
+        /* 线程创建失败：设置 failure 并通知回调，避免调用方无限等待 */
+#if (CONFIG_USE_SEMAPHORES == 1)
+        Semaphore_wait(self->conStateLock);
+#endif
+        self->failure = true;
+#if (CONFIG_USE_SEMAPHORES == 1)
+        Semaphore_post(self->conStateLock);
+#endif
+        if (self->connectionHandler)
+            self->connectionHandler(self->connectionHandlerParameter, self, CS104_CONNECTION_FAILED);
+    }
 #endif
 }
 
