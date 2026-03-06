@@ -1,0 +1,4 @@
+make & make install
+
+lib库会被安装至 .install 文件夹
+交叉编译环境在target_system.mk中配置
