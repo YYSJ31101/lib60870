@@ -456,6 +456,13 @@ CS104_Connection_run(CS104_Connection self, int timeoutMs);
 int
 CS104_Connection_sendMessage(CS104_Connection self, uint8_t* message, int messageSize);
 
+/**
+ * 
+ * 获取链接的本地信息，返回值需要在调用处释放
+ * 
+ * */ 
+char* CS104_Connection_getLocalAddress(CS104_Connection self);
+
 #ifdef __cplusplus
 }
 #endif

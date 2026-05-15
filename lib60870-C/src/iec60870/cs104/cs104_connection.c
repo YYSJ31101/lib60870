@@ -1967,3 +1967,12 @@ CS104_Connection_isTransmitBufferFull(CS104_Connection self)
 {
     return isSentBufferFull(self);
 }
+ 
+char*  
+CS104_Connection_getLocalAddress(CS104_Connection self)  
+{  
+    if (self && self->socket) {  
+        return Socket_getLocalAddress(self->socket);  
+    }  
+    return NULL;  
+}
